@@ -1,0 +1,14 @@
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/trouble_ticket}
+    username: ${SPRING_DATASOURCE_USERNAME:trouble_ticket}
+    password: ${SPRING_DATASOURCE_PASSWORD:trouble_ticket}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  jackson:
+    default-property-inclusion: non_null
+app:
+  jwt:
+    secret: ${JWT_SECRET:VGhpc0lzQURldmVsb3BtZW50T25seVNlY3JldEtleUZvclRyb3VibGVUaWNrZXRz}

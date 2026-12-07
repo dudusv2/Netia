@@ -1,0 +1,30 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: trouble_ticket
+      POSTGRES_USER: trouble_ticket
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-trouble_ticket}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U trouble_ticket -d trouble_ticket"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  api:
+    build: .
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/trouble_ticket
+      SPRING_DATASOURCE_USERNAME: trouble_ticket
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-trouble_ticket}
+      JWT_SECRET: ${JWT_SECRET:-VGhpc0lzQURldmVsb3BtZW50T25seVNlY3JldEtleUZvclRyb3VibGVUaWNrZXRz}
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  postgres_data:
